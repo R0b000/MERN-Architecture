@@ -36,18 +36,18 @@ export const Contact: React.FC<ContactProps> = ({
     <section id="contact" className="relative py-24 md:py-32 px-6 border-t border-white/10">
       <div className="max-w-6xl mx-auto">
         <div className="reveal flex items-center gap-4 mb-6">
-          <span className="text-white/40 text-sm">05 //</span>
+          <span className="text-[#16A34A] text-sm">05 //</span>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight">CONTACT</h2>
           <div className="flex-1 h-px bg-white/10"></div>
         </div>
-        <div className="reveal text-sm text-white/50 mb-12">
+        <div className="reveal text-sm text-[#16A34A] mb-12">
           // let's build something together
         </div>
 
         <div className="grid md:grid-cols-2 gap-12">
           <div className="reveal">
             <div className="code-block p-6 mb-6">
-              <div className="text-xs text-white/40 mb-4">// contact_info.json</div>
+              <div className="text-xs text-[#16A34A] mb-4">// contact_info.json</div>
               <pre className="text-sm leading-loose text-white/80">{`{
   "name": "${contact.name}",
   "role": "${contact.role}",
@@ -86,7 +86,7 @@ export const Contact: React.FC<ContactProps> = ({
           <div className="reveal">
             <form onSubmit={handleContactSubmit} id="contactForm" className="space-y-4">
               <div>
-                <label className="text-xs text-white/40 block mb-2">// your_name</label>
+                <label className="text-xs text-[#16A34A] block mb-2">// your_name</label>
                 <input
                   type="text"
                   required
@@ -97,7 +97,7 @@ export const Contact: React.FC<ContactProps> = ({
                 />
               </div>
               <div>
-                <label className="text-xs text-white/40 block mb-2">// your_email</label>
+                <label className="text-xs text-[#16A34A] block mb-2">// your_email</label>
                 <input
                   type="email"
                   required
@@ -108,7 +108,7 @@ export const Contact: React.FC<ContactProps> = ({
                 />
               </div>
               <div>
-                <label className="text-xs text-white/40 block mb-2">// subject</label>
+                <label className="text-xs text-[#16A34A] block mb-2">// subject</label>
                 <input
                   type="text"
                   required
@@ -119,7 +119,7 @@ export const Contact: React.FC<ContactProps> = ({
                 />
               </div>
               <div>
-                <label className="text-xs text-white/40 block mb-2">// message</label>
+                <label className="text-xs text-[#16A34A] block mb-2">// message</label>
                 <textarea
                   rows={5}
                   required

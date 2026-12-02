@@ -10,11 +10,13 @@ const EducationSchema = new mongoose.Schema({
 const SkillSchema = new mongoose.Schema({
   name: { type: String, required: true },
   level: { type: String, required: true },
+  icon: { type: String, default: '' },
 });
 
 const LanguageSchema = new mongoose.Schema({
   name: { type: String, required: true },
   rating: { type: String, required: true },
+  icon: { type: String, default: '' },
 });
 
 const ExperienceSchema = new mongoose.Schema({
@@ -30,6 +32,7 @@ const ProjectSchema = new mongoose.Schema({
   description: { type: String, required: true },
   tags: [{ type: String }],
   imageUrl: { type: String, default: '' },
+  images: [{ type: String }],
   githubUrl: { type: String, default: '' },
   liveUrl: { type: String, default: '' },
   progress: { type: String, default: 'Completed' }, // "Planning", "In Progress", "Completed"
@@ -47,7 +50,7 @@ const PortfolioSchema = new mongoose.Schema(
       intro: { type: String, default: '' },
       typewriterPhrases: [{ type: String }],
       stats: {
-        yearsExperience: { type: String, default: '2+' },
+        yearsExperience: { type: String, default: '1+' },
         projectsShipped: { type: String, default: '7+' },
         techStacks: { type: String, default: '10+' },
         curiosity: { type: String, default: '∞' },

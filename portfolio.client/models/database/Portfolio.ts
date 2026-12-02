@@ -10,12 +10,14 @@ export interface SkillEntry {
   _id?: string;
   name: string;
   level: string;
+  icon?: string;
 }
 
 export interface LanguageEntry {
   _id?: string;
   name: string;
   rating: string;
+  icon?: string;
 }
 
 export interface ExperienceEntry {
@@ -33,6 +35,7 @@ export interface ProjectEntry {
   description: string;
   tags: string[];
   imageUrl: string;
+  images?: string[];
   githubUrl: string;
   liveUrl: string;
   progress?: string;

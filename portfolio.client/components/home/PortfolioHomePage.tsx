@@ -172,7 +172,7 @@ export const PortfolioHomePage = () => {
   }
 
   return (
-    <div className="relative overflow-x-hidden min-h-screen font-mono bg-transparent text-[#f5f5f5] selection:bg-white selection:text-black">
+    <div className="relative overflow-x-hidden min-h-screen font-mono bg-black text-[#f5f5f5] selection:bg-white selection:text-black">
       <MatrixBackground marquee={portfolioData.marquee} />
       <div className="fixed inset-0 pointer-events-none z-50 noise opacity-8"></div>
 

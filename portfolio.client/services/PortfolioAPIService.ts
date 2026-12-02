@@ -48,6 +48,20 @@ class PortfolioAPIService {
     const response = await axiosConfig.post<IResponse<PortfolioResponse>>(PortfolioAPIRoutes.ANALYTICS_VIEW);
     return response.data;
   }
+
+  async uploadProjectImage(file: File): Promise<IResponse<{ url: string }>> {
+    const dataUrl = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => reject(new Error('Failed to read image file'));
+      reader.readAsDataURL(file);
+    });
+    const response = await axiosConfig.post<IResponse<{ url: string }>>(
+      PortfolioAPIRoutes.UPLOAD_IMAGE,
+      { filename: file.name, dataUrl }
+    );
+    return response.data;
+  }
 }
 
 export const portfolioAPIService = new PortfolioAPIService();

@@ -1,0 +1,259 @@
+/* =========================================================================
+   Table Stylesheet (table.css) - Matched to /admin/permissions layout
+   Signature Cyan Header (#0096c7), White Text, Zebra Rows & Row Hover (#e0f2fe)
+   ========================================================================= */
+
+.app-table-container,
+.app-table-wrapper {
+  width: 100%;
+  border-radius: 0.25rem;
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  display: flex;
+  flex-direction: column;
+}
+
+.kiran-role-table-scroll,
+.app-table-scroll {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  flex: 1 1 0%;
+  min-height: 0;
+  height: 100%;
+  overflow: auto;
+  border-radius: 0;
+  scrollbar-width: thin;
+}
+
+/* Master Table Style matching /admin/permissions */
+.kiran-role-table,
+.app-table {
+  width: 100% !important;
+  min-width: 0;
+  table-layout: auto;
+  border-collapse: collapse;
+  overflow: visible;
+  border: none !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  color: #495057;
+  background: #ffffff;
+  font-family: var(--font-sans, "Poppins", "Nunito Sans", sans-serif);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* Sticky Header with Signature Cyan #0096c7 */
+.kiran-role-table th,
+.app-table thead th,
+.app-table th {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  height: 27px;
+  min-height: 27px;
+  padding: 0.25rem 0.625rem;
+  color: #ffffff !important;
+  background-color: #0096c7 !important;
+  border-bottom: 1px solid #0096c7;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.125rem;
+  text-align: left;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.kiran-role-table thead tr th:first-child,
+.kiran-role-table tbody tr td:first-child,
+.app-table thead tr th:first-child,
+.app-table tbody tr td:first-child {
+  padding-left: 0.625rem;
+}
+
+/* Table Body Cells */
+.kiran-role-table td,
+.app-table tbody td,
+.app-table td {
+  height: auto;
+  padding: 0.25rem 0.625rem;
+  border-bottom: 0;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Table Rows with subtle border */
+.kiran-role-table tbody tr,
+.app-table tbody tr {
+  height: 1.95rem;
+  border-bottom: 1px solid rgba(10, 10, 10, 0.15);
+  transition: background-color 0.12s ease;
+}
+
+/* Alternating Zebra Striping */
+.kiran-role-table tbody tr:nth-child(even),
+.app-table tbody tr:nth-child(even) {
+  background: rgba(248, 250, 252, 0.7);
+}
+
+/* Hover Interaction: Light Blue Highlight (#e0f2fe) */
+.kiran-role-table tbody tr:hover td,
+.app-table tbody tr:hover td {
+  background-color: #e0f2fe !important;
+}
+
+.kiran-role-table td b,
+.app-table td b {
+  font-weight: 500;
+  font-size: 11px;
+  color: #212529;
+}
+
+/* =========================================================================
+   Material Design Table Paginator (Matching User Reference)
+   Right-aligned: "Rows per page: 10 ▾", "1-10 of 100", "<", ">"
+   ========================================================================= */
+.paginator {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  gap: 20px !important;
+  padding: 10px 16px !important;
+  margin: 0 !important;
+  border-top: 1px solid #f1f5f9 !important;
+  border-bottom: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  background: transparent !important;
+  color: #64748b !important;
+  font-family: var(--font-sans, "Nunito Sans", system-ui, sans-serif) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+.paginator-rows-per-page {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.paginator-select {
+  background: transparent;
+  border: 0;
+  outline: none !important;
+  font-size: 12px;
+  font-weight: 500;
+  color: #1e293b;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.paginator-range {
+  color: #334155;
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.paginator button,
+.paginator-btn {
+  width: 32px !important;
+  min-width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  color: #09090b !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition: all 0.15s ease !important;
+  outline: none !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+}
+
+.paginator button:hover:not(:disabled),
+.paginator-btn:hover:not(:disabled) {
+  background: #e2e8f0 !important;
+  color: #000000 !important;
+}
+
+.paginator button:disabled,
+.paginator-btn:disabled {
+  opacity: 0.8 !important;
+  color: #1e293b !important;
+  cursor: not-allowed !important;
+  background: transparent !important;
+}
+
+.pagination-text {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: #334155 !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+}
+
+/* Ant Design Table Pagination Harmonization */
+.ant-pagination {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 5px !important;
+  margin: 14px 0 0 !important;
+  font-family: var(--font-sans, "Poppins", "Nunito Sans", sans-serif) !important;
+}
+
+.ant-pagination-item {
+  border-radius: 7px !important;
+  border-color: #e2e8f0 !important;
+  background: #ffffff !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  min-width: 28px !important;
+  height: 28px !important;
+  line-height: 26px !important;
+  transition: all 0.15s ease !important;
+}
+
+.ant-pagination-item:hover {
+  border-color: #0284c7 !important;
+  color: #0284c7 !important;
+  background: #f0f9ff !important;
+}
+
+.ant-pagination-item-active {
+  background: #0284c7 !important;
+  border-color: #0284c7 !important;
+  color: #ffffff !important;
+}
+
+.ant-pagination-item-active a {
+  color: #ffffff !important;
+}
+
+.ant-pagination-prev .ant-pagination-item-link,
+.ant-pagination-next .ant-pagination-item-link {
+  border-radius: 7px !important;
+  border-color: #e2e8f0 !important;
+  background: #ffffff !important;
+  min-width: 28px !important;
+  height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}

@@ -2,7 +2,7 @@ import axios, { AxiosInstance, AxiosResponse } from 'axios';
 import { IResponse } from '../../API/wrappers/IResponse';
 
 const isProduction = import.meta.env.PROD;
-const defaultBaseUrl = isProduction ? '/api' : 'http://localhost:5001/api';
+const defaultBaseUrl = isProduction ? '/api' : 'http://localhost:4001/api';
 
 const api: AxiosInstance = axios.create({
   baseURL: import.meta.env.VITE_API_URL || defaultBaseUrl,

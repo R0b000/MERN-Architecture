@@ -18,6 +18,8 @@
     "paths": {
       "shared-api/*": ["./Shared/API/*", "./Shared/*"],
       "shared-ui/*": ["./Shared/UI/*"],
+      "shared-components": ["./Shared/components"],
+      "shared-components/*": ["./Shared/components/*"],
       "auth-client/*": ["./Auth.Client/*"],
       "portfolio-client/*": ["./portfolio.client/*"]
     }
@@ -26,6 +28,7 @@
     "src",
     "Auth.Client",
     "portfolio.client",
-    "Shared/UI"
+    "Shared/UI",
+    "Shared/components"
   ]
 }

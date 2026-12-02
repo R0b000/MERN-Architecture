@@ -9,12 +9,13 @@ export default defineConfig({
     alias: {
       'shared-api': path.resolve(__dirname, './Shared/API'),
       'shared-ui': path.resolve(__dirname, './Shared/UI'),
+      'shared-components': path.resolve(__dirname, './Shared/components'),
       'auth-client': path.resolve(__dirname, './Auth.Client'),
       'portfolio-client': path.resolve(__dirname, './portfolio.client'),
     },
   },
   server: {
-    port: 3000,
+    port: 4000,
     open: true,
   },
 });

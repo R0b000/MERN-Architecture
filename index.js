@@ -26,7 +26,7 @@ app.use(
 );
 app.use(
   cors({
-    origin: config.clientURL,
+    origin: [config.clientURL, 'http://localhost:4000', 'http://localhost:3000'],
     credentials: true,
   })
 );
@@ -38,8 +38,8 @@ const limiter = rateLimit({
 });
 app.use('/api/', limiter);
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: '15mb' }));
+app.use(express.urlencoded({ extended: true, limit: '15mb' }));
 
 if (config.nodeEnv === 'development') {
   app.use(morgan('dev'));
@@ -95,14 +95,13 @@ app.use((err, req, res, next) => {
 const startServer = async () => {
   try {
     await connectDatabase();
-    app.listen(PORT, () => {
-      console.log(`Server Running on port ${PORT}`);
-      console.log(`Server Environment: ${config.nodeEnv}`);
-    });
   } catch (error) {
-    console.error('Server Failed to connect to database:', error);
-    process.exit(1);
+    console.warn('[Server] Notice: Database connection unavailable (' + error.message + '). Server running in offline mode.');
   }
+  app.listen(PORT, () => {
+    console.log(`Server Running on port ${PORT}`);
+    console.log(`Server Environment: ${config.nodeEnv}`);
+  });
 };
 
 if (require.main === module) {

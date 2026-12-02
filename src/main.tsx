@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
+import { ConfigProvider, App as AntApp } from 'antd';
 import { AuthProvider } from '../Auth.Client/context/AuthContext';
 import { ToastProvider } from '../portfolio.client/components/toast/ToastContext';
 import { RouteRenderer } from 'shared-ui/router/RouteRenderer';
@@ -21,21 +22,40 @@ const combinedRoutes: RouteConfig = {
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <BrowserRouter>
-      <AuthProvider>
-        <ToastProvider>
-          <React.Suspense fallback={
-            <div className="min-h-screen bg-black text-[#f5f5f5] flex items-center justify-center font-mono">
-              <div className="text-center space-y-4">
-                <span className="w-3 h-3 bg-green-400 rounded-full inline-block animate-ping mr-2"></span>
-                <span className="text-xs text-white/50 tracking-widest">&gt; BOOTING_SYSTEM...</span>
-              </div>
-            </div>
-          }>
-            <RouteRenderer config={combinedRoutes} />
-          </React.Suspense>
-        </ToastProvider>
-      </AuthProvider>
-    </BrowserRouter>
+    <ConfigProvider
+      theme={{
+        token: {
+          colorPrimary: '#0096C7',
+          borderRadius: 8,
+          fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
+          colorBgBase: '#ffffff',
+          colorTextBase: '#1e293b',
+          colorBorder: '#e2e8f0',
+        },
+      }}
+    >
+      <AntApp>
+        <BrowserRouter>
+          <AuthProvider>
+            <ToastProvider>
+              <React.Suspense
+                fallback={
+                  <div className="min-h-screen bg-slate-50 text-slate-800 flex items-center justify-center font-sans">
+                    <div className="text-center space-y-4">
+                      <div className="w-10 h-10 border-4 border-[#0096C7] border-t-transparent rounded-full animate-spin mx-auto" />
+                      <span className="text-xs text-slate-500 tracking-wider font-medium">
+                        Loading Workspace...
+                      </span>
+                    </div>
+                  </div>
+                }
+              >
+                <RouteRenderer config={combinedRoutes} />
+              </React.Suspense>
+            </ToastProvider>
+          </AuthProvider>
+        </BrowserRouter>
+      </AntApp>
+    </ConfigProvider>
   </React.StrictMode>
 );
