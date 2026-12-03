@@ -6,13 +6,13 @@ const bcrypt = require('bcryptjs');
 
 const defaultPortfolioData = {
   aboutMe: {
-    role: 'Full Stack Developer',
+    role: 'Full-Stack Software Engineer (.NET Core • React / Node.js • PHP / Laravel)',
     education: 'Computer Engineering',
     college: 'Kantipur Engineering College',
     gradYear: 2025,
     traits: ['enthusiastic', 'fast-learning', 'adaptable', 'solution-oriented'],
     focus: 'collaborative environments',
-    intro: 'Computer Engineering graduate crafting scalable web experiences. Specializing in MERN stack, Laravel, and .NET. Building fast, secure, and elegant systems.',
+    intro: 'Computer Engineering graduate (NEC Registered) with 1+ year of production experience shipping enterprise ERP/HRM platforms, e-commerce storefronts, and cross-platform mobile POS apps. Specialized in .NET Core / Blazor, MERN (TypeScript), Laravel / CodeIgniter 4, and high-throughput MSSQL / MySQL stored-procedure architectures.',
     typewriterPhrases: [
       'I build scalable full-stack applications.',
       'I craft clean, performant user experiences.',
@@ -217,7 +217,7 @@ const defaultPortfolioData = {
   marquee: ['REACT', 'NODE.JS', 'TYPESCRIPT', 'MONGODB', 'LARAVEL', '.NET', 'SOCKET.IO', 'REACT NATIVE', 'PYTHON', 'MYSQL', 'DOCKER', 'CI/CD', 'IIS'],
   contact: {
     name: 'Bijaya Kingring',
-    role: 'Full Stack Developer',
+    role: 'Full-Stack Software Engineer (.NET Core • React / Node.js • PHP / Laravel)',
     phone: '+977 9841328533',
     email: '3ijayakingmagar@gmail.com',
     location: 'Kalanki, Kathmandu',

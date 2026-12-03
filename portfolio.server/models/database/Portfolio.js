@@ -41,7 +41,7 @@ const ProjectSchema = new mongoose.Schema({
 const PortfolioSchema = new mongoose.Schema(
   {
     aboutMe: {
-      role: { type: String, default: 'Full Stack Developer' },
+      role: { type: String, default: 'Full-Stack Software Engineer (.NET Core • React / Node.js • PHP / Laravel)' },
       education: { type: String, default: 'Computer Engineering' },
       college: { type: String, default: 'Kantipur Engineering College' },
       gradYear: { type: Number, default: 2025 },
@@ -73,7 +73,7 @@ const PortfolioSchema = new mongoose.Schema(
     },
     contact: {
       name: { type: String, default: 'Bijaya Kingring' },
-      role: { type: String, default: 'Full Stack Developer' },
+      role: { type: String, default: 'Full-Stack Software Engineer (.NET Core • React / Node.js • PHP / Laravel)' },
       phone: { type: String, default: '+977 9841328533' },
       email: { type: String, default: '3ijayakingmagar@gmail.com' },
       location: { type: String, default: 'Kalanki, Kathmandu' },
