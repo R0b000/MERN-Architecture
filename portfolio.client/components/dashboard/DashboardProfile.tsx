@@ -12,6 +12,8 @@ import {
   ApartmentOutlined,
   IdcardOutlined,
   LineChartOutlined,
+  GithubOutlined,
+  LinkedinOutlined,
 } from '@ant-design/icons';
 import {
   Button,
@@ -45,7 +47,7 @@ export const DashboardProfile: React.FC = () => {
         curiosity: portfolioData.aboutMe?.stats?.curiosity || '∞',
       },
       typewriterPhrases: portfolioData.aboutMe?.typewriterPhrases || [
-        'Full Stack Developer at Uranus Tech Company.',
+        'Full Stack Developer at Uranus Tech Nepal.',
         'I build scalable MERN architecture systems.',
         'I craft clean, performant Ant Design user experiences.',
         "Let's build something amazing together.",
@@ -57,6 +59,8 @@ export const DashboardProfile: React.FC = () => {
       phone: portfolioData.contact?.phone || '+977 9841328533',
       email: portfolioData.contact?.email || '3ijayakingmagar@gmail.com',
       location: portfolioData.contact?.location || 'Kalanki, Kathmandu',
+      githubUrl: portfolioData.contact?.githubUrl || 'https://github.com/R0b000',
+      linkedinUrl: portfolioData.contact?.linkedinUrl || '',
       available: portfolioData.contact?.available ?? true,
     },
   });
@@ -379,6 +383,30 @@ export const DashboardProfile: React.FC = () => {
             prefix={<EnvironmentOutlined className="text-slate-400 mr-1" />}
             value={formData.contact.location}
             onChange={(e) => handleContactChange('location', e.target.value)}
+            className="rounded-xl text-sm"
+          />
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-slate-700">GitHub URL</label>
+          <Input
+            size="large"
+            prefix={<GithubOutlined className="text-slate-400 mr-1" />}
+            placeholder="https://github.com/R0b000"
+            value={formData.contact.githubUrl}
+            onChange={(e) => handleContactChange('githubUrl', e.target.value)}
+            className="rounded-xl text-sm"
+          />
+        </div>
+
+        <div className="space-y-1">
+          <label className="text-xs font-semibold text-slate-700">LinkedIn URL</label>
+          <Input
+            size="large"
+            prefix={<LinkedinOutlined className="text-slate-400 mr-1" />}
+            placeholder="https://www.linkedin.com/in/your-handle"
+            value={formData.contact.linkedinUrl}
+            onChange={(e) => handleContactChange('linkedinUrl', e.target.value)}
             className="rounded-xl text-sm"
           />
         </div>

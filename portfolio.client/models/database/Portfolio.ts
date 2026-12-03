@@ -9,14 +9,14 @@ export interface EducationEntry {
 export interface SkillEntry {
   _id?: string;
   name: string;
-  level: string;
+  level?: string;
   icon?: string;
 }
 
 export interface LanguageEntry {
   _id?: string;
   name: string;
-  rating: string;
+  rating?: string;
   icon?: string;
 }
 
@@ -80,6 +80,8 @@ export interface Portfolio {
     phone: string;
     email: string;
     location: string;
+    githubUrl?: string;
+    linkedinUrl?: string;
     available: boolean;
   };
   createdAt?: string;

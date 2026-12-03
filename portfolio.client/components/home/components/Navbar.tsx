@@ -33,8 +33,8 @@ export const Navbar: React.FC<NavbarProps> = ({
         </a>
         <ul className="hidden md:flex items-center gap-8 text-xs tracking-wider">
           <li><a href="#about" onClick={(e) => handleSmoothScroll(e, '#about')} className="nav-link">01. ABOUT</a></li>
-          <li><a href="#skills" onClick={(e) => handleSmoothScroll(e, '#skills')} className="nav-link">02. SKILLS</a></li>
-          <li><a href="#experience" onClick={(e) => handleSmoothScroll(e, '#experience')} className="nav-link">03. EXPERIENCE</a></li>
+          <li><a href="#experience" onClick={(e) => handleSmoothScroll(e, '#experience')} className="nav-link">02. EXPERIENCE</a></li>
+          <li><a href="#skills" onClick={(e) => handleSmoothScroll(e, '#skills')} className="nav-link">03. SKILLS</a></li>
           <li><a href="#projects" onClick={(e) => handleSmoothScroll(e, '#projects')} className="nav-link">04. PROJECTS</a></li>
           <li><a href="#contact" onClick={(e) => handleSmoothScroll(e, '#contact')} className="nav-link">05. CONTACT</a></li>
         </ul>
@@ -55,8 +55,8 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div id="mobileMenu" className="md:hidden border-t border-white/10 bg-black">
           <ul className="flex flex-col p-6 gap-4 text-sm">
             <li><a href="#about" onClick={(e) => { handleSmoothScroll(e, '#about'); setMobileMenuOpen(false); }} className="block">01. ABOUT</a></li>
-            <li><a href="#skills" onClick={(e) => { handleSmoothScroll(e, '#skills'); setMobileMenuOpen(false); }} className="block">02. SKILLS</a></li>
-            <li><a href="#experience" onClick={(e) => { handleSmoothScroll(e, '#experience'); setMobileMenuOpen(false); }} className="block">03. EXPERIENCE</a></li>
+            <li><a href="#experience" onClick={(e) => { handleSmoothScroll(e, '#experience'); setMobileMenuOpen(false); }} className="block">02. EXPERIENCE</a></li>
+            <li><a href="#skills" onClick={(e) => { handleSmoothScroll(e, '#skills'); setMobileMenuOpen(false); }} className="block">03. SKILLS</a></li>
             <li><a href="#projects" onClick={(e) => { handleSmoothScroll(e, '#projects'); setMobileMenuOpen(false); }} className="block">04. PROJECTS</a></li>
             <li><a href="#contact" onClick={(e) => { handleSmoothScroll(e, '#contact'); setMobileMenuOpen(false); }} className="block">05. CONTACT</a></li>
             <li>

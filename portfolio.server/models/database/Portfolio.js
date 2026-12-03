@@ -9,13 +9,13 @@ const EducationSchema = new mongoose.Schema({
 
 const SkillSchema = new mongoose.Schema({
   name: { type: String, required: true },
-  level: { type: String, required: true },
+  level: { type: String, default: '' },
   icon: { type: String, default: '' },
 });
 
 const LanguageSchema = new mongoose.Schema({
   name: { type: String, required: true },
-  rating: { type: String, required: true },
+  rating: { type: String, default: '' },
   icon: { type: String, default: '' },
 });
 
@@ -77,6 +77,8 @@ const PortfolioSchema = new mongoose.Schema(
       phone: { type: String, default: '+977 9841328533' },
       email: { type: String, default: '3ijayakingmagar@gmail.com' },
       location: { type: String, default: 'Kalanki, Kathmandu' },
+      githubUrl: { type: String, default: 'https://github.com/R0b000' },
+      linkedinUrl: { type: String, default: '' },
       available: { type: Boolean, default: true },
     },
   },
