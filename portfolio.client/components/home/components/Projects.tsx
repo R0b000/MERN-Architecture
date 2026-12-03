@@ -171,9 +171,24 @@ const renderProjectLinks = (project: ProjectItem, onProjectClick?: () => void) =
   );
 };
 
+const FEATURED_TITLE_PRIORITY = [
+  'hrm & restaurant management suite',
+  'himalaya online shop',
+];
+
+const getFeaturedPriority = (title: string): number => {
+  const lower = title.toLowerCase();
+  const idx = FEATURED_TITLE_PRIORITY.findIndex((target) => lower.includes(target));
+  return idx === -1 ? Number.MAX_SAFE_INTEGER : idx;
+};
+
 export const Projects: React.FC<ProjectsProps> = ({ projects, onProjectClick }) => {
   const academicProjects = projects.filter(p => p.category === 'academic');
-  const otherProjects = projects.filter(p => p.category !== 'academic');
+  const productionProjects = [...projects.filter(p => p.category !== 'academic')].sort(
+    (a, b) => getFeaturedPriority(a.title) - getFeaturedPriority(b.title)
+  );
+  const featuredProjects = productionProjects.filter((p) => getFeaturedPriority(p.title) !== Number.MAX_SAFE_INTEGER);
+  const otherProductionProjects = productionProjects.filter((p) => getFeaturedPriority(p.title) === Number.MAX_SAFE_INTEGER);
   const [lightbox, setLightbox] = useState<{ project: ProjectItem; index: number } | null>(null);
 
   const lightboxSlides = lightbox ? getProjectImages(lightbox.project) : [];
@@ -202,24 +217,30 @@ export const Projects: React.FC<ProjectsProps> = ({ projects, onProjectClick }) 
           <div className="flex-1 h-px bg-white/10"></div>
         </div>
         <div className="reveal text-sm text-[#16A34A] mb-12">
-          // selected_work — academic & personal builds
+          // selected_work — production systems & academic builds
         </div>
 
-        {/* Academic Projects */}
-        <div className="mb-16">
-          {academicProjects.length > 0 && (
-            <>
-              <h3 className="text-lg font-bold mb-8 flex items-center gap-3">
-                <span className="text-[#16A34A]">//</span> ACADEMIC_PROJECTS
-              </h3>
-              <div className="grid md:grid-cols-2 gap-8">
-                {academicProjects.map((project, idx) => (
-                  <div key={idx} className="reveal project-card border border-white/10 bg-black overflow-hidden group">
+        {/* Production & Featured Projects (First) */}
+        {productionProjects.length > 0 && (
+          <div className="mb-16">
+            <h3 className="text-lg font-bold mb-8 flex items-center gap-3">
+              <span className="text-[#16A34A]">//</span> FEATURED_&_PRODUCTION_BUILDS
+            </h3>
+
+            {featuredProjects.length > 0 && (
+              <div className="grid md:grid-cols-2 gap-8 mb-8">
+                {featuredProjects.map((project, idx) => (
+                  <div key={`featured-${idx}`} className="reveal project-card border border-emerald-500/30 bg-black overflow-hidden group">
                     <ProjectBanner
                       project={project}
                       onOpenFullscreen={(slideIdx) => setLightbox({ project, index: slideIdx })}
                     />
                     <div className="p-6">
+                      <div className="mb-3">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5">
+                          Featured Production Build
+                        </span>
+                      </div>
                       {renderProjectMeta(project)}
                       <h4 className="text-xl font-bold mb-2">{project.title}</h4>
                       <p className="text-sm text-white/60 mb-4">{project.description}</p>
@@ -228,20 +249,12 @@ export const Projects: React.FC<ProjectsProps> = ({ projects, onProjectClick }) 
                   </div>
                 ))}
               </div>
-            </>
-          )}
-        </div>
+            )}
 
-        {/* Other Projects */}
-        <div>
-          {otherProjects.length > 0 && (
-            <>
-              <h3 className="text-lg font-bold mb-8 flex items-center gap-3">
-                <span className="text-[#16A34A]">//</span> OTHER_PROJECTS
-              </h3>
+            {otherProductionProjects.length > 0 && (
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {otherProjects.map((project, idx) => (
-                  <div key={idx} className="reveal project-card border border-white/10 bg-black overflow-hidden group">
+                {otherProductionProjects.map((project, idx) => (
+                  <div key={`prod-${idx}`} className="reveal project-card border border-white/10 bg-black overflow-hidden group">
                     <ProjectBanner
                       project={project}
                       onOpenFullscreen={(slideIdx) => setLightbox({ project, index: slideIdx })}
@@ -250,6 +263,33 @@ export const Projects: React.FC<ProjectsProps> = ({ projects, onProjectClick }) 
                       {renderProjectMeta(project)}
                       <h4 className="text-lg font-bold mb-2">{project.title}</h4>
                       <p className="text-xs text-white/60 mb-3">{project.description}</p>
+                      {renderProjectLinks(project, onProjectClick)}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Academic Projects (After Production Builds) */}
+        <div>
+          {academicProjects.length > 0 && (
+            <>
+              <h3 className="text-lg font-bold mb-8 flex items-center gap-3">
+                <span className="text-[#16A34A]">//</span> ACADEMIC_PROJECTS
+              </h3>
+              <div className="grid md:grid-cols-2 gap-8">
+                {academicProjects.map((project, idx) => (
+                  <div key={`acad-${idx}`} className="reveal project-card border border-white/10 bg-black overflow-hidden group">
+                    <ProjectBanner
+                      project={project}
+                      onOpenFullscreen={(slideIdx) => setLightbox({ project, index: slideIdx })}
+                    />
+                    <div className="p-6">
+                      {renderProjectMeta(project)}
+                      <h4 className="text-xl font-bold mb-2">{project.title}</h4>
+                      <p className="text-sm text-white/60 mb-4">{project.description}</p>
                       {renderProjectLinks(project, onProjectClick)}
                     </div>
                   </div>

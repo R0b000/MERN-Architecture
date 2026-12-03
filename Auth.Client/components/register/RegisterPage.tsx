@@ -70,7 +70,7 @@ export const RegisterPage = () => {
           <div className="my-auto py-6 space-y-5">
             <div className="space-y-2">
               <Tag color="cyan" className="font-semibold text-[11px] px-2.5 py-0.5 rounded-full border-0">
-                <ApartmentOutlined className="mr-1" /> Uranus Tech Engineer
+                <ApartmentOutlined className="mr-1" /> Uranus Tech Nepal Engineer
               </Tag>
               <h3 className="text-xl font-bold text-slate-900 tracking-tight leading-snug">
                 Join the Developer Administration Console
@@ -88,7 +88,7 @@ export const RegisterPage = () => {
               </div>
               <div className="flex items-center gap-2.5 text-xs text-slate-600 bg-white/70 backdrop-blur-sm p-2 rounded-xl border border-slate-200/50 shadow-xs">
                 <CodeOutlined className="text-[#0096C7] text-sm" />
-                <span>Uranus Tech 8+ Mos Experience</span>
+                <span>Uranus Tech Nepal Engineering</span>
               </div>
               <div className="flex items-center gap-2.5 text-xs text-slate-600 bg-white/70 backdrop-blur-sm p-2 rounded-xl border border-slate-200/50 shadow-xs">
                 <SafetyCertificateFilled className="text-emerald-500 text-sm" />

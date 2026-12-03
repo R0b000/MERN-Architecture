@@ -85,7 +85,6 @@ export const PortfolioHomePage = () => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
-            entry.target.querySelectorAll('.skill-bar').forEach(b => b.classList.add('animate'));
           }
         });
       }, { threshold: 0.1 });
@@ -191,6 +190,8 @@ export const PortfolioHomePage = () => {
         intro={portfolioData.aboutMe.intro}
         typewriterPhrases={portfolioData.aboutMe.typewriterPhrases}
         clockTime={clockTime}
+        githubUrl={portfolioData.contact.githubUrl || 'https://github.com/R0b000'}
+        linkedinUrl={portfolioData.contact.linkedinUrl || 'https://www.linkedin.com'}
         handleSmoothScroll={handleSmoothScroll}
       />
 
@@ -201,14 +202,14 @@ export const PortfolioHomePage = () => {
         education={portfolioData.education}
       />
 
+      <Experience experience={portfolioData.experience} />
+
       <Skills
         skills={portfolioData.skills}
         tools={portfolioData.tools}
       />
 
       <Languages languages={portfolioData.languages} />
-
-      <Experience experience={portfolioData.experience} />
 
       <Projects projects={portfolioData.projects} onProjectClick={handleProjectClick} />
 

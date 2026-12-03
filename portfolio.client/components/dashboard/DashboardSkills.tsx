@@ -14,8 +14,6 @@ import {
   Button,
   Tag,
   Input,
-  Progress,
-  Slider,
   Popconfirm,
   Select,
 } from 'antd';
@@ -31,7 +29,7 @@ interface OutletContextType {
 interface SkillType {
   _id?: string;
   name: string;
-  level: string;
+  level?: string;
   icon?: string;
 }
 
@@ -65,7 +63,6 @@ export const DashboardSkills: React.FC = () => {
   const [skills, setSkills] = useState<SkillType[]>([...portfolioData.skills]);
   const [tools, setTools] = useState<string[]>([...portfolioData.tools]);
   const [newSkillName, setNewSkillName] = useState('');
-  const [newSkillLevel, setNewSkillLevel] = useState(85);
   const [newSkillIcon, setNewSkillIcon] = useState<string>('');
   const [newTool, setNewTool] = useState('');
 
@@ -74,10 +71,9 @@ export const DashboardSkills: React.FC = () => {
       const chosenIcon = newSkillIcon || resolveTechIcon(newSkillName.trim()) || '';
       setSkills((prev) => [
         ...prev,
-        { name: newSkillName.trim(), level: `${newSkillLevel}%`, icon: chosenIcon },
+        { name: newSkillName.trim(), level: '', icon: chosenIcon },
       ]);
       setNewSkillName('');
-      setNewSkillLevel(85);
       setNewSkillIcon('');
       showToast(`Added "${newSkillName.trim()}" (remember to save changes)`, 'info');
     }
@@ -87,12 +83,6 @@ export const DashboardSkills: React.FC = () => {
     const removed = skills[idx];
     setSkills((prev) => prev.filter((_, i) => i !== idx));
     showToast(`Removed "${removed.name}"`, 'info');
-  };
-
-  const handleLevelChange = (idx: number, val: number) => {
-    setSkills((prev) =>
-      prev.map((s, i) => (i === idx ? { ...s, level: `${val}%` } : s))
-    );
   };
 
   const handleIconChange = (idx: number, iconPath: string) => {
@@ -138,8 +128,8 @@ export const DashboardSkills: React.FC = () => {
   const activeTab = searchParams.get('tab') || 'proficiency';
 
   const skillTabs = [
-    { key: 'proficiency', label: 'Proficiency Index', icon: <CodeOutlined /> },
-    { key: 'tools', label: 'Ecosystem Tools', icon: <ToolOutlined /> },
+    { key: 'proficiency', label: 'Production Stack', icon: <CodeOutlined /> },
+    { key: 'tools', label: 'Infrastructure & Tools', icon: <ToolOutlined /> },
   ];
 
   return (
@@ -166,7 +156,7 @@ export const DashboardSkills: React.FC = () => {
                 {skills.length} Core • {tools.length} Tools
               </span>
             </div>
-            <p className="text-xs text-slate-400">Proficiency index ratings & ecosystem stacks</p>
+            <p className="text-xs text-slate-400">Production stack & infrastructure tooling</p>
           </div>
         </div>
 
@@ -208,14 +198,14 @@ export const DashboardSkills: React.FC = () => {
       </div>
 
       <div className="max-w-3xl space-y-6">
-        {/* Left: Core Technical Skills (Ant Design Progress Bars) */}
+        {/* Left: Production Stack */}
         {activeTab === 'proficiency' && (
         <div className="bg-white border border-slate-200/80 p-6 rounded-2xl shadow-xs space-y-5">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <h3 className="text-sm font-bold text-slate-900 tracking-tight flex items-center gap-2">
-              <CodeOutlined className="text-[#0096C7]" /> Proficiency Index ({skills.length})
+              <CodeOutlined className="text-[#0096C7]" /> Production Stack ({skills.length})
             </h3>
-            <span className="text-[11px] text-slate-400">Drag sliders to adjust percentage</span>
+            <span className="text-[11px] text-slate-400">Core technologies (no percentage ratings)</span>
           </div>
 
           {/* Quick Add Skill Form */}
@@ -223,7 +213,7 @@ export const DashboardSkills: React.FC = () => {
             <div className="text-xs font-bold text-slate-700">Add New Technology</div>
             <div className="flex flex-col sm:flex-row gap-2">
               <Input
-                placeholder="Skill name (e.g. Docker / CI/CD / SSMS)"
+                placeholder="Skill name (e.g. .NET Core, Blazor, MSSQL)"
                 value={newSkillName}
                 onChange={(e) => setNewSkillName(e.target.value)}
                 className="rounded-xl text-xs flex-1"
@@ -246,28 +236,14 @@ export const DashboardSkills: React.FC = () => {
                 className="rounded-xl text-xs font-semibold shrink-0"
                 style={{ backgroundColor: '#0096C7', borderColor: '#0096C7' }}
               >
-                Add ({newSkillLevel}%)
+                Add
               </Button>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="text-[11px] text-slate-500 font-medium">Rating:</span>
-              <Slider
-                min={30}
-                max={100}
-                value={newSkillLevel}
-                onChange={(val) => setNewSkillLevel(val)}
-                className="flex-1 m-0"
-              />
-              <span className="text-xs font-mono font-bold text-[#0096C7] w-10 text-right">
-                {newSkillLevel}%
-              </span>
             </div>
           </div>
 
-          {/* Skills List with Live Slider */}
-          <div className="space-y-4 max-h-[460px] overflow-y-auto pr-1">
+          {/* Skills List */}
+          <div className="space-y-3 max-h-[460px] overflow-y-auto pr-1">
             {skills.map((skill, idx) => {
-              const numVal = parseInt(skill.level.replace('%', '')) || 80;
               const resolvedIcon = resolveTechIcon(skill.name, skill.icon);
 
               return (
@@ -284,7 +260,17 @@ export const DashboardSkills: React.FC = () => {
                       <span>{skill.name}</span>
                     </span>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono font-bold text-[#0096C7]">{skill.level}</span>
+                      <Select
+                        showSearch
+                        size="small"
+                        value={skill.icon || ''}
+                        onChange={(val) => handleIconChange(idx, val)}
+                        options={ICON_SELECT_OPTIONS}
+                        filterOption={(input, option) =>
+                          (option?.searchText ?? '').toLowerCase().includes(input.toLowerCase())
+                        }
+                        className="w-44 text-xs"
+                      />
                       <Popconfirm
                         title="Remove Skill"
                         description={`Remove "${skill.name}"?`}
@@ -301,40 +287,6 @@ export const DashboardSkills: React.FC = () => {
                           className="h-6 w-6 p-0 text-slate-400 hover:text-rose-500"
                         />
                       </Popconfirm>
-                    </div>
-                  </div>
-
-                  <Progress
-                    percent={numVal}
-                    strokeColor={{ '0%': '#0096C7', '100%': '#0284c7' }}
-                    showInfo={false}
-                    size="small"
-                  />
-
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
-                    <div className="flex items-center gap-2 flex-1">
-                      <span className="text-[10px] text-slate-400">Adjust:</span>
-                      <Slider
-                        min={40}
-                        max={100}
-                        value={numVal}
-                        onChange={(val) => handleLevelChange(idx, val)}
-                        className="flex-1 m-0"
-                      />
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[10px] text-slate-400">Icons:</span>
-                      <Select
-                        showSearch
-                        size="small"
-                        value={skill.icon || ''}
-                        onChange={(val) => handleIconChange(idx, val)}
-                        options={ICON_SELECT_OPTIONS}
-                        filterOption={(input, option) =>
-                          (option?.searchText ?? '').toLowerCase().includes(input.toLowerCase())
-                        }
-                        className="w-44 text-xs"
-                      />
                     </div>
                   </div>
                 </div>

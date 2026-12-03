@@ -4,83 +4,146 @@ import { resolveTechIcon } from '../../../config/techIcons';
 interface SkillsProps {
   skills: Array<{
     name: string;
-    level: string;
+    level?: string;
     icon?: string;
   }>;
   tools: string[];
 }
 
-const STACK_SECTIONS: Array<{ key: string; items: string[] }> = [
-  { key: 'frontend', items: ['React', 'TypeScript', 'Angular', 'Blazor', 'PHP', 'Razor'] },
-  { key: 'backend', items: ['Node', 'Laravel', 'CodeIgniter', '.NET Core'] },
-  { key: 'database', items: ['Mongo', 'MySQL', 'MSSQL'] },
-  { key: 'devops', items: ['Docker', 'CI/CD', 'IIS'] },
-  { key: 'coding_assistants', items: ['Claude', 'ChatGPT', 'Antigravity'] },
-  { key: 'mobile', items: ['React Native'] },
-  { key: 'ai_ml', items: ['Python', 'LSTM', 'RF'] },
+const CORE_PRODUCTION_STACK: string[] = [
+  '.NET Core',
+  'Blazor',
+  'React',
+  'TypeScript',
+  'Node.js',
+  'Laravel',
+  'CodeIgniter 4',
+  'MSSQL',
+  'MySQL',
+  'MongoDB',
 ];
 
+const SUPPORTING_PRODUCTION_STACK: string[] = [
+  'Angular',
+  'React Native',
+  'Express.js',
+  'Socket.IO',
+  'Python',
+  'TailwindCSS',
+  'Ant Design',
+];
+
+const INFRASTRUCTURE_TOOLS_PRIORITY: string[] = [
+  'Docker',
+  'CI/CD Pipeline',
+  'IIS',
+  'Git',
+  'GitHub Actions',
+  'GitLab',
+  'JWT Auth',
+  'RBAC',
+  'SignalR',
+  'Dapper',
+  'Redis',
+  'Laravel Sanctum',
+  'Render',
+];
+
+const STACK_SECTIONS: Array<{ key: string; items: string[] }> = [
+  { key: 'production_stack', items: CORE_PRODUCTION_STACK },
+  { key: 'frontend_and_mobile', items: ['React', 'TypeScript', 'Blazor', 'Angular', 'React Native'] },
+  { key: 'backend_and_apis', items: ['.NET Core', 'Node.js', 'Laravel', 'CodeIgniter 4', 'Express.js', 'Socket.IO'] },
+  { key: 'databases', items: ['MSSQL', 'MySQL', 'MongoDB', 'Redis'] },
+  { key: 'infrastructure_and_tools', items: ['Docker', 'CI/CD Pipeline', 'IIS', 'Git', 'GitHub Actions', 'GitLab'] },
+];
+
+const PRODUCTION_SET = new Set(
+  [...CORE_PRODUCTION_STACK, ...SUPPORTING_PRODUCTION_STACK].map((item) => item.toLowerCase())
+);
+
 export const Skills: React.FC<SkillsProps> = ({ skills, tools }) => {
+  // Merge core production stack with any custom skills (excluding infrastructure tools)
+  const extraSkills = skills
+    .map((s) => s.name.trim())
+    .filter(
+      (name) =>
+        name &&
+        !/docker|ci\/cd|iis/i.test(name) &&
+        !PRODUCTION_SET.has(name.toLowerCase()) &&
+        !/^(html5|typeScript|node\.js|mongodb|socket\.io|php|c#|python)/i.test(name)
+    );
+
+  const productionStack = [...CORE_PRODUCTION_STACK, ...SUPPORTING_PRODUCTION_STACK, ...extraSkills];
+
+  // Build deduplicated Infrastructure & Tools list (excluding items already in Production Stack)
+  const infraSeen = new Set<string>();
+  const infrastructureAndTools: string[] = [];
+  for (const item of [...INFRASTRUCTURE_TOOLS_PRIORITY, ...tools]) {
+    const clean = item.trim();
+    const key = clean.toLowerCase();
+    if (!clean || infraSeen.has(key) || PRODUCTION_SET.has(key)) continue;
+    if (/^mysql\s*\(stored procedures\)$/i.test(clean)) continue;
+    infraSeen.add(key);
+    infrastructureAndTools.push(clean);
+  }
+
   return (
     <section id="skills" className="relative py-24 md:py-32 px-6 border-t border-white/10">
       <div className="max-w-6xl mx-auto">
         <div className="reveal flex items-center gap-4 mb-12">
-          <span className="text-[#16A34A] text-sm">02 //</span>
+          <span className="text-[#16A34A] text-sm">03 //</span>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight">TECHNICAL_SKILLS</h2>
           <div className="flex-1 h-px bg-white/10"></div>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-8 items-start">
-          {/* Core Proficiency Bars */}
+          {/* Production Stack */}
           <div className="reveal lg:col-span-6 code-block p-6">
             <div className="flex items-center justify-between mb-6 pb-3 border-b border-white/10">
-              <span className="text-xs text-[#16A34A]">// core_proficiency</span>
-              <span className="text-[11px] text-white/40">{skills.length} stacks</span>
+              <span className="text-xs text-[#16A34A]">// production_stack</span>
+              <span className="text-[11px] text-white/40">{productionStack.length} technologies</span>
             </div>
 
-            <div className="space-y-5">
-              {skills.map((skill, index) => {
-                const iconSrc = resolveTechIcon(skill.name, skill.icon);
+            <div className="grid sm:grid-cols-2 gap-3">
+              {productionStack.map((tech) => {
+                const iconSrc = resolveTechIcon(tech);
+                const isCore = CORE_PRODUCTION_STACK.includes(tech);
                 return (
-                  <div key={index}>
-                    <div className="flex items-center justify-between mb-2 text-sm">
-                      <span className="inline-flex items-center gap-2.5">
-                        {iconSrc && (
-                          <img
-                            src={iconSrc}
-                            alt={skill.name}
-                            className="w-4 h-4 object-contain shrink-0"
-                          />
-                        )}
-                        <span className="text-white/90">{skill.name}</span>
-                      </span>
-                      <span className="text-xs text-white/50 font-semibold">{skill.level}</span>
-                    </div>
-                    <div className="h-1 bg-white/10 relative overflow-hidden">
-                      <div
-                        className="skill-bar h-1 bg-white absolute top-0 left-0"
-                        style={{ '--w': skill.level } as React.CSSProperties}
-                      ></div>
-                    </div>
+                  <div
+                    key={tech}
+                    className={`border px-3.5 py-2.5 flex items-center gap-2.5 transition-colors ${
+                      isCore
+                        ? 'border-white/25 bg-black/80 text-white'
+                        : 'border-white/10 bg-black/40 text-white/80'
+                    }`}
+                  >
+                    {iconSrc && (
+                      <img
+                        src={iconSrc}
+                        alt={tech}
+                        className="w-4 h-4 object-contain shrink-0"
+                      />
+                    )}
+                    <span className="text-xs font-medium truncate">{tech}</span>
                   </div>
                 );
               })}
             </div>
           </div>
 
-          {/* Ecosystem Tools & Stack JSON */}
+          {/* Infrastructure & Tools + Stack JSON */}
           <div className="reveal lg:col-span-6 space-y-6">
             <div className="code-block p-6">
               <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
-                <span className="text-xs text-[#16A34A]">// tools_and_ecosystem</span>
-                <span className="text-[11px] text-white/40">{tools.length} items</span>
+                <span className="text-xs text-[#16A34A]">// infrastructure_and_tools</span>
+                <span className="text-[11px] text-white/40">{infrastructureAndTools.length} items</span>
               </div>
               <div className="flex flex-wrap gap-2">
-                {tools.map((tool, idx) => {
+                {infrastructureAndTools.map((tool) => {
                   const iconSrc = resolveTechIcon(tool);
                   return (
                     <span
-                      key={idx}
+                      key={tool}
                       className="lang-chip border border-white/15 bg-black/60 px-3 py-1.5 text-xs inline-flex items-center gap-2"
                     >
                       {iconSrc && (

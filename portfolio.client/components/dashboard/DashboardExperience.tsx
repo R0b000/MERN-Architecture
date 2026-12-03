@@ -156,18 +156,18 @@ export const DashboardExperience: React.FC = () => {
       e.company.toUpperCase().includes('URANUS')
     );
     if (hasUranus) {
-      showToast('Uranus Tech Company is already in your experience record!', 'info');
+      showToast('Uranus Tech Nepal is already in your experience record!', 'info');
       return;
     }
 
     setIsSaving(true);
     try {
       const uranusEntry: ExperienceType = {
-        company: 'URANUS TECH COMPANY',
-        period: '2024 — PRESENT (8+ Mos)',
-        role: 'Full Stack Developer',
+        company: 'Uranus Tech Nepal',
+        period: '2025 — PRESENT',
+        role: 'Jr. Full Stack Developer',
         bulletPoints: [
-          'Developing high-performance enterprise web solutions and responsive client dashboards with React, TypeScript, and Ant Design.',
+          'Developing high-performance enterprise web solutions and responsive client dashboards with .NET Core, Blazor, React, TypeScript, and Ant Design.',
           'Architecting scalable microservices, secure authentication flows, and real-time socket communications using Node.js, Express, and MongoDB.',
           'Collaborating in agile sprints to optimize frontend rendering, API payloads, and automated CI/CD pipelines.',
         ],
@@ -179,7 +179,7 @@ export const DashboardExperience: React.FC = () => {
       });
 
       if (response.success) {
-        showToast('Uranus Tech Company milestone added successfully!', 'success');
+        showToast('Uranus Tech Nepal milestone added successfully!', 'success');
         await refreshData();
       }
     } catch {
@@ -299,7 +299,7 @@ export const DashboardExperience: React.FC = () => {
                   </Tag>
                 </div>
                 <h3 className="text-xl font-extrabold text-slate-900 tracking-tight">
-                  URANUS TECH COMPANY
+                  Uranus Tech Nepal
                 </h3>
                 <div className="text-xs font-semibold text-[#0096C7] flex items-center gap-1.5">
                   <span>Full Stack Developer</span>
@@ -327,7 +327,7 @@ export const DashboardExperience: React.FC = () => {
                   <ProjectOutlined className="text-[#0096C7]" /> Key Projects & Modules Delivered (8 Systems)
                 </h4>
                 <p className="text-xs text-slate-500">
-                  Real-world enterprise systems architected and maintained during this interval at Uranus Tech Company.
+                  Real-world enterprise systems architected and maintained during this interval at Uranus Tech Nepal.
                 </p>
               </div>
               <Tag color="cyan" className="font-bold text-xs border-0 rounded-full">
@@ -532,7 +532,7 @@ export const DashboardExperience: React.FC = () => {
               <label className="text-xs font-semibold text-slate-700">Company Name</label>
               <Input
                 size="large"
-                placeholder="e.g. URANUS TECH COMPANY"
+                placeholder="e.g. Uranus Tech Nepal"
                 value={editingExperience.company}
                 onChange={(e) =>
                   setEditingExperience({ ...editingExperience, company: e.target.value })

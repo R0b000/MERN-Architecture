@@ -29,7 +29,7 @@ export const Experience: React.FC<ExperienceProps> = ({ experience }) => {
     <section id="experience" className="relative py-24 md:py-32 px-6 border-t border-white/10">
       <div className="max-w-6xl mx-auto">
         <div className="reveal flex items-center gap-4 mb-12">
-          <span className="text-[#16A34A] text-sm">03 //</span>
+          <span className="text-[#16A34A] text-sm">02 //</span>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight">EXPERIENCE</h2>
           <div className="flex-1 h-px bg-white/10"></div>
         </div>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 interface AboutProps {
   aboutMe: {
@@ -23,93 +23,47 @@ interface AboutProps {
   }>;
 }
 
-interface CredentialDocument {
+interface CredentialBadge {
   id: string;
   badge: string;
   sectionTag: string;
   title: string;
-  issuer: string;
-  imageSrc: string;
-  imageAlt: string;
-  fileLabel: string;
-  modalHeader: string;
+  subtitle: string;
+  meta: string;
 }
 
-const DocumentPreview: React.FC<{
-  doc: CredentialDocument;
-  onSelect: (doc: CredentialDocument) => void;
-}> = ({ doc, onSelect }) => (
-  <button
-    type="button"
-    onClick={() => onSelect(doc)}
-    className="relative w-full text-left border border-white/20 bg-black overflow-hidden"
-    aria-label={`Inspect ${doc.title}`}
-  >
-    <div className="relative aspect-[16/10] w-full overflow-hidden bg-white">
-      <img
-        src={doc.imageSrc}
-        alt={doc.imageAlt}
-        className="w-full h-full object-contain"
-      />
-    </div>
-    <div className="px-3 py-2 border-t border-white/10 flex items-center justify-between text-[11px] text-white/50 bg-[#0a0a0a]">
-      <span>{doc.fileLabel}</span>
-      <span>[CLICK_TO_ZOOM]</span>
-    </div>
-  </button>
-);
-
-const CREDENTIAL_DOCUMENTS: CredentialDocument[] = [
-  {
-    id: 'kec-character',
-    badge: 'B.E. // 2020 — 2025',
-    sectionTag: '// EDUCATION',
-    title: 'Computer Engineering',
-    issuer: 'Kantipur Engineering College, Dhapakhel, Lalitpur',
-    imageSrc: '/images/character-certificate.jpeg',
-    imageAlt: 'Kantipur Engineering College Character Certificate - Bijaya Kingring (Bachelor in Computer Engineering)',
-    fileLabel: 'KEC_CHARACTER_CERT.jpeg',
-    modalHeader: '// KANTIPUR_ENGINEERING_COLLEGE — S.No: 1347',
-  },
+const CREDENTIAL_BADGES: CredentialBadge[] = [
   {
     id: 'nec-license',
-    badge: 'NEC_REGISTERED // VERIFIED',
+    badge: 'VERIFIED // LICENSED',
     sectionTag: '// ENGINEERING_LICENSE',
-    title: 'Registered General Engineer',
-    issuer: 'Nepal Engineering Council (Estd. under NEC Act 2055)',
-    imageSrc: '/images/nec-license.jpeg',
-    imageAlt: 'Nepal Engineering Council Registered General Engineer ID Card - Er. Bijaya Kingring (Reg. No. 99552)',
-    fileLabel: 'NEC_ID_99552.jpeg',
-    modalHeader: '// NEPAL_ENGINEERING_COUNCIL — REG_NO: 99552',
+    title: 'NEC Registered General Engineer',
+    subtitle: 'Nepal Engineering Council',
+    meta: 'Registered Computer Engineer',
   },
   {
-    id: 'mern-certificate',
+    id: 'kec-degree',
+    badge: 'B.E. // 2020 — 2025',
+    sectionTag: '// EDUCATION',
+    title: 'B.E. Computer Engineering — KEC',
+    subtitle: 'Kantipur Engineering College, Lalitpur',
+    meta: 'Tribhuvan University Affiliated',
+  },
+  {
+    id: 'mern-certified',
     badge: 'CERTIFIED // 135_HOURS',
-    sectionTag: '// MERN_CERTIFICATION',
-    title: 'MERN Stack Certification',
-    issuer: 'Broadway Infosys (ISO 9001:2015 Certified)',
-    imageSrc: '/images/mern-certificate.jpeg',
-    imageAlt: 'Broadway Infosys MERN Stack Certificate of Achievement - Bijaya Kingring (Cert. No. B66061000)',
-    fileLabel: 'MERN_CERT_B66061000.jpeg',
-    modalHeader: '// BROADWAY_INFOSYS — CERT_NO: B66061000',
+    sectionTag: '// CERTIFICATION',
+    title: 'MERN Certified',
+    subtitle: 'Broadway Infosys (ISO 9001:2015)',
+    meta: 'Full-Stack MongoDB, Express, React, Node.js',
   },
 ];
 
 export const About: React.FC<AboutProps> = ({ aboutMe, education }) => {
-  const [activeDocument, setActiveDocument] = useState<CredentialDocument | null>(null);
   const filteredEducation = education.filter((edu) => {
     const title = edu.title.toLowerCase();
     return !title.includes('mern stack certification') && !title.includes('computer engineering');
   });
-
-  useEffect(() => {
-    if (!activeDocument) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveDocument(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeDocument]);
 
   return (
     <section id="about" className="relative py-24 md:py-32 px-6">
@@ -203,70 +157,37 @@ export const About: React.FC<AboutProps> = ({ aboutMe, education }) => {
             </div>
           )}
 
-          {/* CREDENTIALS & DOCUMENTS */}
+          {/* CREDENTIAL TEXT BADGES */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {CREDENTIAL_DOCUMENTS.map((doc) => (
+            {CREDENTIAL_BADGES.map((cred) => (
               <div
-                key={doc.id}
-                className="border border-white/10 bg-[#0a0a0a] p-5 flex flex-col justify-between gap-4"
+                key={cred.id}
+                className="border border-white/10 bg-[#0a0a0a] p-5 flex flex-col justify-between gap-4 hover:border-white/25 transition-colors"
               >
-                <div className="space-y-4">
+                <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                      {doc.badge}
+                      {cred.badge}
                     </span>
-                    <span className="text-[11px] text-[#16A34A]">{doc.sectionTag}</span>
+                    <span className="text-[11px] text-[#16A34A]">{cred.sectionTag}</span>
                   </div>
 
                   <div>
-                    <h4 className="text-lg font-bold tracking-tight">{doc.title}</h4>
-                    <p className="text-xs text-white/60 mt-1">{doc.issuer}</p>
+                    <h4 className="text-base font-bold tracking-tight text-white">{cred.title}</h4>
+                    <p className="text-xs text-white/60 mt-1">{cred.subtitle}</p>
                   </div>
                 </div>
 
-                <DocumentPreview doc={doc} onSelect={setActiveDocument} />
+                <div className="pt-3 border-t border-white/10 text-[11px] text-white/40 flex items-center gap-2">
+                  <span className="text-emerald-400">✓</span>
+                  <span>{cred.meta}</span>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </div>
-
-      {activeDocument && (
-        <div
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setActiveDocument(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${activeDocument.title} Preview`}
-        >
-          <div
-            className="relative max-w-3xl w-full border border-white/20 bg-[#0a0a0a] p-4 md:p-6"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between mb-4 text-xs">
-              <div className="flex items-center gap-2 text-[#16A34A]">
-                <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span>{activeDocument.modalHeader}</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveDocument(null)}
-                className="border border-white/30 px-3 py-1 text-white/80 hover:bg-white hover:text-black transition-all"
-              >
-                CLOSE [ESC]
-              </button>
-            </div>
-            <div className="border border-white/10 bg-white overflow-hidden">
-              <img
-                src={activeDocument.imageSrc}
-                alt={activeDocument.imageAlt}
-                className="w-full h-auto max-h-[80vh] object-contain mx-auto"
-              />
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 };
